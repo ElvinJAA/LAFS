@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un ramo para ti</title>
+<meta name="claude:search" content="Una tarjeta interactiva de Año Nuevo con un perrito tierno, un ramo de girasoles y una carta. Se avanza tocando los botones y el ramo, con corazones, confeti y fuegos artificiales.">
+<style>
+:root{
+  --vino:#6b2d45;
+  --boton:#9b4a61;
+  --sombra:#7c3449;
+  --texto:#5e3a40
+}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0
+}
+html,body{
+  min-height:100%
+}
+body{
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--texto);
+  background:radial-gradient(circle at 50% 30%,#fef9f5,#f9ebe8 65%,#f2dddc) fixed;
+  overflow-x:hidden
+}
+.pantalla{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:32px 18px;
+  position:relative;
+  z-index:1;
+  animation:entrar .7s ease both
+}
+.pantalla[hidden]{
+  display:none
+}
+@keyframes entrar{
+  from{opacity:0;transform:translateY(18px)}
+}
+button{
+  font-family:inherit;
+  cursor:pointer;
+  border:0;
+  background:var(--boton);
+  color:#fff;
+  box-shadow:0 5px 0 var(--sombra)
+}
+button:active{
+  box-shadow:0 1px 0 var(--sombra);
+  translate:0 4px
+}
+button:focus-visible{
+  outline:3px solid #d97b96;
+  outline-offset:4px
+}
+.pildora{
+  font-size:1.25rem;
+  padding:18px 40px;
+  border-radius:40px
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="lluvia" aria-hidden="true"></div>
+
+<style>
+.perrito{
+  width:min(360px,85vw);
+  filter:drop-shadow(0 8px 10px #6b2d4522);
+  animation:flotar 3s ease-in-out infinite
+}
+@keyframes flotar{
+  50%{translate:0 -12px}
+}
+.perrito .brillo{
+  animation:titilar 1.4s ease-in-out infinite
+}
+@keyframes titilar{
+  50%{opacity:.2}
+}
+.cola{
+  transform-origin:222px 225px;
+  animation:menear .5s ease-in-out infinite alternate
+}
+@keyframes menear{
+  to{rotate:-10deg}
+}
+h1.hey{
+  font-weight:400;
+  color:var(--vino);
+  font-size:clamp(2.6rem,11vw,5rem);
+  letter-spacing:2px;
+  margin:20px 0 6px
+}
+.anio{
+  color:#8a5563;
+  font-size:1.25rem;
+  margin-bottom:28px
+}
+.opciones{
+  display:flex;
+  gap:30px
+}
+.redondo{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  font-size:1.9rem;
+  line-height:1}
+#no{
+  transition:transform .25s ease;
+  position:relative;
+  z-index:5
+}
+#aviso{
+  min-height:1.6em;
+  margin-top:26px;
+  font-size:1.1rem;
+  color:#9b4a61}
+</style>
+<section class="pantalla" id="p1">
+<svg class="perrito" viewBox="0 0 320 270" role="img" aria-label="Perrito con un gorrito de girasoles">
+ <g stroke="#7a4a2a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+  <path class="cola" d="M218 218Q268 214 264 170Q288 214 232 244Z" fill="#e7ad6b"/>
+  <path d="M102 178Q84 252 124 256L196 256Q236 252 218 178Z" fill="#f0bd7c"/>
+  <path d="M132 190Q160 172 188 190Q196 240 160 244Q124 240 132 190Z" fill="#fff4e2" stroke="none"/>
+  <ellipse cx="128" cy="251" rx="25" ry="14" fill="#fff4e2"/><ellipse cx="192" cy="251" rx="25" ry="14" fill="#fff4e2"/>
+  <ellipse cx="160" cy="129" rx="80" ry="70" fill="#f0bd7c"/>
+  <path d="M100 80Q48 76 46 145Q50 186 80 170Q98 140 112 88Z" fill="#b97842"/>
+  <path d="M220 80Q272 76 274 145Q270 186 240 170Q222 140 208 88Z" fill="#b97842"/>
+  <ellipse cx="160" cy="159" rx="43" ry="32" fill="#fff4e2" stroke="none"/>
+  <path d="M148 170Q160 204 172 170Z" fill="#ee7f91" stroke-width="2.5"/>
+  <path d="M136 164Q148 178 160 164Q172 178 184 164" fill="none"/>
+  <path d="M147 143Q160 136 173 143Q171 156 160 158Q149 156 147 143Z" fill="#3a2418"/>
+ </g>
+ <g stroke="#8a6420" stroke-width="3" stroke-linejoin="round">
+  <ellipse cx="160" cy="69" rx="76" ry="15" fill="#e9c46a"/>
+  <path d="M116 68Q118 22 160 22Q202 22 204 68Q160 82 116 68Z" fill="#f4d789"/>
+  <path d="M118 54Q160 66 202 54L204 68Q160 82 116 68Z" fill="#7da05f"/>
+ </g>
+ <g id="gorro"></g>
+ <g fill="#2b1a12"><ellipse cx="128" cy="122" rx="13" ry="16"/><ellipse cx="192" cy="122" rx="13" ry="16"/></g>
+ <g fill="#fff"><circle cx="124" cy="116" r="5.5"/><circle cx="188" cy="116" r="5.5"/><circle cx="132" cy="130" r="2.5"/><circle cx="196" cy="130" r="2.5"/></g>
+ <g fill="#ee8f9e" opacity=".6"><ellipse cx="108" cy="150" rx="13" ry="8"/><ellipse cx="212" cy="150" rx="13" ry="8"/></g>
+ <g fill="#d9a441" font-size="34"><text class="brillo" x="34" y="66">✦</text><text class="brillo" x="260" y="56">✦</text><text class="brillo" x="274" y="232">✧</text></g>
+ <g fill="#d97b96">
+  <path class="brillo" d="M38 112C8 94 18 68 38 84C58 68 68 94 38 112Z"/>
+  <path class="brillo" d="M282 100C260 87 267 68 282 80C297 68 304 87 282 100Z"/>
+ </g>
+</svg>
+<h1 class="hey">HEY BABY!</h1>
+<p class="anio">🎆 Feliz Año Nuevo 2027 🎆</p>
+<div class="opciones">
+ <button class="redondo" id="no" aria-label="No">✕</button>
+ <button class="redondo" id="si" aria-label="Sí">✓</button>
+</div>
+<p id="aviso" aria-live="polite"></p>
+</section>
+
+<style>
+h2.titulo{
+  font-weight:400;
+  font-style:italic;
+  color:var(--vino);
+  font-size:clamp(2.4rem,10vw,4.6rem)
+}
+.ramo{
+  background:none;
+  box-shadow:none;
+  width:min(440px,92vw);
+  margin:10px 0
+}
+.ramo:active{
+  box-shadow:none;
+  translate:0;scale:.97}
+.ramo svg{
+  width:100%;
+  display:block;
+  filter:drop-shadow(0 10px 14px #6b2d4522);
+  transform-origin:50% 90%;
+  animation:mecer 4s ease-in-out infinite}
+@keyframes mecer{
+  0%,100%{rotate:-1.5deg}50%{rotate:1.5deg}
+}
+.pista{font-size:1.15rem;
+margin-bottom:24px;
+color:#8a5563
+}
+</style>
+<section class="pantalla" id="p2" hidden>
+<h2 class="titulo">Un ramo para ti</h2>
+<button class="ramo" id="ramo" aria-label="Abrir la carta desde el ramo">
+<svg viewBox="0 0 400 420">
+ <defs>
+  <linearGradient id="petalo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6f7"/><stop offset=".55" stop-color="#f4b6c8"/><stop offset="1" stop-color="#dd7899"/></linearGradient>
+  <linearGradient id="papel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a9a2"/><stop offset=".45" stop-color="#f8e0d6"/><stop offset="1" stop-color="#c8958f"/></linearGradient>
+ </defs>
+ <ellipse cx="200" cy="398" rx="105" ry="10" fill="#6b2d45" opacity=".1"/>
+ <g stroke="#56754f" stroke-width="5" fill="none"><path d="M200 330L105 190M200 330L112 120M200 330L198 70M200 330L200 150M200 330L305 122M200 330L312 195"/></g>
+ <g fill="#66855a" stroke="#a9bd92" stroke-width="1.5">
+  <path d="M195 300Q120 230 40 236Q110 295 195 300Z"/><path d="M205 300Q270 215 368 210Q305 290 205 300Z"/>
+  <path d="M196 270Q130 190 124 122Q185 180 196 270Z"/><path d="M204 270Q215 170 284 128Q274 220 204 270Z"/>
+  <path d="M192 318Q120 270 55 285Q120 325 192 318Z"/><path d="M208 318Q270 262 355 270Q295 325 208 318Z"/>
+ </g>
+ <g id="flores"></g>
+ <path d="M72 270L160 312L200 330L242 312L330 262L238 385Q200 410 164 385Z" fill="url(#papel)" stroke="#b98680" stroke-width="1.5"/>
+ <path d="M160 378L330 262M240 378L72 270" stroke="#b98680" stroke-width="1.5" fill="none"/>
+ <g fill="#c25c7c" stroke="#96405c" stroke-width="1.5">
+  <path d="M198 370L172 412L190 405L196 418L208 374ZM202 370L232 408L214 405L210 418L194 374Z"/>
+  <path d="M200 368C160 340 140 352 152 368C162 384 185 378 200 368ZM200 368C240 340 260 352 248 368C238 384 215 378 200 368Z"/>
+  <circle cx="200" cy="369" r="9"/>
+ </g>
+</svg>
+</button>
+<p class="pista">Toca el ramo para descubrir tu carta</p>
+<button class="pildora" id="abrir">Abrir carta</button>
+</section>
+
+<style>
+.carta{
+  width:100%;
+  max-width:660px;
+  background:#fffaf4;
+  border-radius:18px;
+  padding:clamp(24px,6vw,52px);
+  box-shadow:0 18px 50px #6b2d4526;
+  text-align:left;
+  line-height:1.9;
+  font-size:clamp(1.05rem,3.6vw,1.25rem)
+}
+.carta h2{
+  color:#873c56;
+  text-align:center;
+  margin-bottom:22px;
+  font-size:clamp(2.3rem,9vw,3.8rem);
+  line-height:1.2
+}
+.carta p{
+  margin-bottom:20px;
+  animation:entrar .9s ease both
+}
+.carta .firma{
+  text-align:right;
+  font-style:italic;
+  color:#6b2d45
+}
+#volver{
+  margin-top:28px
+}
+/* FOTOS: una en cada esquina y dos en cada borde vertical */
+.carta{
+  --f:84px;
+  --alto:114px;
+  position:relative;
+  width:calc(100% - 28px);
+  min-height:640px;
+  margin:36px 0;
+  padding:56px 66px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center
+}
+.polaroid{
+  position:absolute;
+  width:var(--f);
+  background:#fff;
+  padding:5px 5px 4px;
+  box-shadow:0 8px 20px #6b2d4540
+}
+.polaroid::before{
+  content:"";position:absolute;
+  top:-8px;left:50%;
+  translate:-50% 0;
+  rotate:-3deg;
+  width:44px;
+  height:15px;
+  background:#e8a3b6aa
+}
+.polaroid:nth-child(odd){
+  left:-23px
+}
+.polaroid:nth-child(even){
+  right:-23px
+}
+.polaroid:nth-child(1){
+  top:-30px;rotate:-8deg
+}
+.polaroid:nth-child(2){
+  top:-30px;rotate:8deg
+}
+.polaroid:nth-child(3){
+  top:calc(100% - var(--alto) + 30px);rotate:7deg
+}
+.polaroid:nth-child(4){
+  top:calc(100% - var(--alto) + 30px);rotate:-7deg
+}
+.polaroid:nth-child(5){
+  top:calc((100% - var(--alto)) * .333);rotate:4deg
+}
+.polaroid:nth-child(6){
+  top:calc((100% - var(--alto)) * .333);rotate:-4deg
+}
+.polaroid:nth-child(7){
+  top:calc((100% - var(--alto)) * .666);rotate:-4deg
+}
+.polaroid:nth-child(8){
+  top:calc((100% - var(--alto)) * .666);rotate:4deg
+}
+@media (max-width:779px){
+  .carta h2.titulo{font-size:2.1rem;
+    white-space:nowrap;
+    margin-inline:-20px}
+  }
+@media (min-width:780px){
+ .carta{--f:144px;
+  --alto:180px;
+  width:640px;
+  min-height:760px;
+  margin:26px 0;
+  padding:44px 100px}
+ .polaroid:nth-child(odd){left:-82px}
+ .polaroid:nth-child(even){right:-82px}
+ .polaroid:nth-child(-n+2){top:-20px}
+ .polaroid:nth-child(n+3):nth-child(-n+4){top:calc(100% - var(--alto) + 20px)}
+}
+.hueco{
+  line-height:1.2;
+  text-align:center
+}
+.hueco{
+  aspect-ratio:1;
+  background:#f4e4e4;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#9b4a61;
+  font-size:.95rem;
+  overflow:hidden
+}
+.hueco img{
+  width:100%;
+  height:100%;
+  object-fit:cover
+}
+.polaroid figcaption{
+  font-style:italic;
+  text-align:center;
+  color:var(--vino);
+  padding-top:6px;
+  line-height:1.15;
+  font-size:.72rem
+}
+@media (min-width:780px){.polaroid figcaption{font-size:.82rem}}
+</style>
+<section class="pantalla" id="p3" hidden>
+<article class="carta">
+ <h2 class="titulo" id="saludo" tabindex="-1"></h2>
+ <div id="cuerpo"></div>
+ <p class="firma" id="firma"></p>
+<div id="fotos"></div>
+</article>
+<button class="pildora" id="volver">Volver al inicio</button>
+</section>
+
+<style>
+#lluvia{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0
+}
+#lluvia span{
+  position:absolute;
+  top:-30px;
+  animation:caer linear infinite
+}
+@keyframes caer{
+  to{transform:translate(40px,110vh) rotate(720deg)}
+}
+#lluvia i{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  opacity:0;
+  animation:estallar 2.8s ease-out infinite
+}
+@keyframes estallar{
+  0%{transform:none;
+  opacity:0}8%{opacity:1}70%{opacity:.8}100%{transform:translate(var(--x),var(--y));
+  opacity:0}}
+</style>
+<script>
+// ===== ✏️ ESCRIBE TU CARTA AQUÍ =====
+// Cambia solo lo que está entre comillas "".
+// Cada línea entre comillas es un párrafo y termina con una coma.
+// Si quieres usar comillas dentro del texto, usa estas: « »
+const NOMBRE = "Abigail";
+const FIRMA = "Con cariño, Yeager💓";
+// 📸 FOTOS: guarda tus fotos en la misma carpeta que este archivo
+// con estos nombres (o cambia los nombres aquí). El pie es el texto de abajo.
+const FOTOS = [
+ { archivo: "WhatsApp Image 2026-12-25 at 2.28.55 PM (1).jpeg", pie: "" },
+ { archivo: "WhatsApp Image 2026-12-25 at 2.40.04 PM.jpeg", pie: "" },
+ { archivo: "WhatsApp Image 2026-12-25 at 2.28.55 PM.jpeg", pie: "" },
+ { archivo: "WhatsApp Image 2026-12-25 at 2.28.56 PM (1).jpeg", pie: "" },
+ { archivo: "WhatsApp Image 2026-12-25 at 2.28.56 PM (2).jpeg", pie: "" },
+ { archivo: "WhatsApp Image 2026-12-25 at 2.28.56 PM (3).jpeg", pie: "" },
+ { archivo: "WhatsApp Image 2026-12-25 at 2.45.30 PM.jpeg", pie: "" },
+ { archivo: "WhatsApp Image 2026-12-25 at 2.28.56 PM.jpeg", pie: "" },
+];
+const CARTA = [
+ "Pensaba que yo no haría esto, que iba ser la última vez que te escribía un mensaje tan largo. ",
+ "Lo primero que te voy a decir es “Gracias” por darme buenos momentos en un año que pensé que acabaría conmigo, aunque no te lo diga tu compañía me ayudó mucho, fuiste esa pequeña luz al final del túnel. Fuiste lo más interesante y bonito que me pudo pasar con todo lo bueno y lo malo. Quisiera que te quedes para toda mi vida, pero creo que ya hemos pasado muchos desastres juntos, aunque si quiero seguir a tu lado. Me he llevado muchas desilusiones pero mi motor por ti por alguna razón sigue arrancando. Dicen que la fe es lo último que se pierde pero mi fe en que tú y yo lleguemos a ser más que algo ya es muy poca, me dejaste las cosas claras y todo pero no dejo de pensar en ti, digamos que puedo estar sin ti pero no quiero, soy más terco que un burro en eso.",
+ "No sé que me pasó contigo, nunca me había sentido así, me siento atraído por cada parte de ti, tú cara, tus ojos, tu forma de mirarme al sonreír, tu hermoso cabello y digamos que tus labios tmb, de tu forma tan terca de ver la vida y de rechazar el amor. Negra… no quiero que se acabe el tiempo y que yo no haya vivido una vida contigo, contigo me he vuelvo egoísta, Me gustaría que algún día pudieras experimentar lo bonito que sería que alguien te quisiera de la manera en que yo quiero quererte, lo que yo menos quiero en esta vida es que tú vuelvas a sufrir por amor, por eso quisiera que te quedarás conmigo…",
+ "Me entretiene que cada momento que puedo pasar contigo, siempre hay como una atmósfera de tensión, atracción y muchas risas.",
+ "Eres la principal de mis personas favoritas, aunque quizá digas que no lo mereces🥲, deje de ser tan rata y déjese querer, Ojalá algún día dejes de tenerle tanto miedo a lo bonito que podría pasar entre nosotros😭",
+ "Si te voy a decir que eres un POCO egoísta 😭😭 , A veces siento que le tienes tanto miedo a que algo termine que ni siquiera te permites descubrir lo bonito que podría ser mientras dura.",
+ "Yo no quiero dejarte sola porque conozco muy bien el precio de estar solo, contigo buscaba algo similar a una relación pero con mis palabras es que solo busco compañía, alguien con quien me sienta cómodo siendo yo, alguien con quien disfrutar mis buenos momentos. Y quiero preguntar si ¿Tú algunas vez pensaste si yo te convenía?",
+ "Gracias negra, me hiciste sentir especial en este año, pa mi nunca va a ser tarde para intentar algo contigo. No sé cuánto tiempo más voy a sentir esto por ti, pero sí sé que lo que siento ahora es de las cosas más bonitas que me han pasado,aunque tú no me veas con los ojos que yo te veo.",
+ "Me dije “la voy a dejar atrás con el 2026” pero no creo que para mí sea posible. Pero tú sabes que no es mi deseo. Pero it’s ok negra, me resigno a ser tu amigo, se me va a hacer complicado, pero no lo veo difícil. Todavía puedo llamar en días especiales?",
+ "Bueno…",
+ "Feliz año nuevo Negra💗 que Diosito te siga cuidando como tanto se lo pedí, que disfrutes mucho de este año y que te llene de bendiciones, sigue siendo la excelente persona que eres💗. No tengo que decirlo pero…Yk How Much I Love You🌀💗",
+ "Me hubiese encantado que las cosas fueran diferentes entre tu y yo... ¡Feliz Año Nuevo Negra!",
+ "¿Y si hacemos el 2027 más especial que el 2026? ¿Confiarías en mí y saltarías sin miedo conmigo al próximo año? Y si tu respuesta es no, al menos quería que supieras que me habría encantado vivirlo contigo.🌙💗 to 🌀",
+ 
+];
+// ====================================
+
+const $ = id => document.getElementById(id);
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function ir(n){
+  [1,2,3].forEach(i => $("p"+i).hidden = i !== n);
+  scrollTo(0,0);
+  if(n===3) $("saludo").focus({preventScroll:true});
+}
+
+// Girasoles
+const petalo = "M0 0C-15-18-13-44 0-62C13-44 15-18 0 0Z";
+const girasol = ([x,y,s]) => {
+  let f = `<g transform="translate(${x} ${y}) scale(${s})">`;
+  for(let i=0;i<16;i++) f += `<path transform="rotate(${i*22.5+11}) scale(.92)" d="${petalo}" fill="#f2a516" stroke="#c97f05"/>`;
+  for(let i=0;i<16;i++) f += `<path transform="rotate(${i*22.5})" d="${petalo}" fill="#ffcf2e" stroke="#d99a08"/>`;
+  f += '<circle r="27" fill="#6b3f17" stroke="#4a2a0d" stroke-width="3"/>';
+  for(let i=1;i<60;i++){ const a=i*2.39996, r=3*Math.sqrt(i); f += `<circle cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" r="1.7" fill="${i%3?'#3d2108':'#b9782c'}"/>`; }
+  return f + '</g>';
+};
+$("flores").innerHTML = [[105,182,.8],[312,188,.8],[108,112,.98],[308,116,.98],[200,70,.98],[200,172,1.15]].map(girasol).join("");
+$("gorro").innerHTML = [[126,62,.3],[196,62,.3],[161,60,.42]].map(girasol).join("");
+
+// Confeti y fuegos artificiales
+const colores = ["#d9a441","#d97b96","#c25c7c","#e295a8","#9b4a61"];
+if(!quieto){
+  for(let i=0;i<14;i++){
+    const s = document.createElement("span");
+    s.textContent = "♥";
+    s.style.cssText = `left:${Math.random()*100}%;color:${i%2?"#d97b96":"#e8a3b6"};font-size:${16+Math.random()*16}px;opacity:.8;animation-duration:${9+Math.random()*8}s;animation-delay:-${Math.random()*15}s`;
+    $("lluvia").appendChild(s);
+  }
+  [[22,82],[80,42],[75,88]].forEach(([x,y],k) => {
+    for(let i=0;i<26;i++){
+      const c = document.createElement("i"), a = i*Math.PI/13;
+      const dx = 16*Math.sin(a)**3, dy = -(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));
+      c.style.cssText = `left:${x}%;top:${y}%;background:#d97b96;box-shadow:0 0 6px #d97b96;animation-delay:${k*.9+.3}s;--x:${dx*5}px;--y:${dy*5}px`;
+      $("lluvia").appendChild(c);
+    }
+  });
+  for(let i=0;i<30;i++){
+    const s = document.createElement("span");
+    const t = 6 + Math.random()*6;
+    s.style.cssText = `left:${Math.random()*100}%;width:${t}px;height:${t*1.8}px;background:${colores[i%5]};opacity:.75;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*15}s`;
+    $("lluvia").appendChild(s);
+  }
+  [[18,18],[82,14],[12,70],[88,66],[50,8]].forEach(([x,y],k) => {
+    for(let i=0;i<20;i++){
+      const c = document.createElement("i"), a = i*Math.PI/10, r = 60 + (i%2)*30;
+      c.style.cssText = `left:${x}%;top:${y}%;background:${colores[k]};box-shadow:0 0 8px ${colores[k]};animation-delay:${k*.55}s;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r+20}px`;
+      $("lluvia").appendChild(c);
+    }
+  });
+}
+
+// Botón "no" que se escapa
+const frases = ["¿Segura? 🥺","Ups, casi…","Esa no es la respuesta 😌","Inténtalo con el otro 💕","No se va a dejar 🙈"];
+let intentos = 0;
+function escapar(e){
+  e.preventDefault();
+  const x = (intentos%2 ? -1 : 1) * Math.min(110, innerWidth/4) * (.5+Math.random()/2);
+  const y = 30 + Math.random()*70;
+  $("no").style.transform = `translate(${x}px,${intentos%3===2 ? -10 : y}px)`;
+  $("si").style.scale = Math.min(1 + (intentos+1)*.08, 1.45);
+  $("aviso").textContent = frases[intentos++ % frases.length];
+}
+$("no").addEventListener("pointerenter", e => { if(e.pointerType==="mouse") escapar(e); });
+$("no").addEventListener("pointerdown", escapar);
+$("no").addEventListener("click", e => { if(e.detail===0) escapar(e); });
+
+$("saludo").textContent = "Querida " + NOMBRE;
+$("firma").textContent = FIRMA;
+CARTA.forEach((t,i) => {
+  const p = document.createElement("p");
+  p.textContent = t;
+  p.style.animationDelay = (.3+i*.5)+"s";
+  $("cuerpo").appendChild(p);
+});
+
+FOTOS.forEach((f,i) => {
+  const marco = document.createElement("figure"), hueco = document.createElement("div"), pie = document.createElement("figcaption"), img = new Image();
+  marco.className = "polaroid"; hueco.className = "hueco";
+  hueco.textContent = "📷 Foto " + (i+1);
+  pie.textContent = f.pie;
+  img.alt = f.pie;
+  img.onload = () => hueco.replaceChildren(img);
+  img.src = f.archivo;
+  marco.append(hueco, pie);
+  $("fotos").appendChild(marco);
+});
+
+$("si").onclick = () => ir(2);
+$("ramo").onclick = $("abrir").onclick = () => ir(3);
+$("volver").onclick = () => {
+  $("no").style.transform = ""; $("si").style.scale = 1; $("aviso").textContent = ""; intentos = 0;
+  ir(1);
+};
+</script>
+</body>
+</html>
